@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "brandName": "Nama Channel / Brand Anda",
+  "watermarkLabel": "namachannel",
+  "logoFile": "",
+  "tagline": "HUBUNGI & IKUTI KAMI",
+  "contacts": [
+    { "type": "web", "label": "Web Official", "value": "contohwebsite.com" },
+    { "type": "instagram", "label": "Instagram", "value": "@akuninstagram" },
+    { "type": "facebook", "label": "Facebook", "value": "halamanfacebook" },
+    { "type": "whatsapp", "label": "WhatsApp", "value": "+628xxxxxxxxxx" }
+  ],
+  "defaultCtaTitle": "💬 Punya Ide Pembahasan Lainnya?",
+  "defaultCtaSub": "Tulis di kolom komentar ya! 👇"
+}

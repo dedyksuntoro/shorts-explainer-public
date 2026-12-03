@@ -1,0 +1,12 @@
+{
+  "name": "shorts-explainer",
+  "displayName": "Shorts Explainer Studio",
+  "version": "1.0.0",
+  "description": "Create vertical 9:16 animated educational YouTube Shorts, Reels, and TikToks programmatically with Remotion, Gemini TTS voiceover, acoustic word-level captions, and customizable brand outros.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Mulai shorts edukasi 9:16 tentang topik pilihan saya",
+    "Buat video Shorts kartun karakter debunk mitos teknologi dengan dialog 2 pembicara",
+    "Start a vertical explainer Short with acoustic word-level kinetic subtitles"
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <!-- Transparent background with ~10% safe margin for light & dark themes -->
+  <defs>
+    <linearGradient id="cardGrad" x1="52" y1="28" x2="204" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="88" y1="78" x2="172" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+
+  <!-- Vertical 9:16 Shorts Phone Frame -->
+  <rect x="60" y="26" width="136" height="204" rx="28" fill="url(#cardGrad)" stroke="#38BDF8" stroke-width="8" />
+
+  <!-- Top Camera Speaker Notch -->
+  <rect x="108" y="42" width="40" height="7" rx="3.5" fill="#475569" />
+
+  <!-- Play Button Circle -->
+  <circle cx="128" cy="116" r="40" fill="url(#accentGrad)" stroke="#FFFFFF" stroke-width="4" />
+  <path d="M118 98L148 116L118 134V98Z" fill="#0F172A" />
+
+  <!-- Kinetic Subtitle Bars -->
+  <rect x="82" y="176" width="44" height="14" rx="7" fill="#F8FAFC" />
+  <rect x="132" y="176" width="42" height="14" rx="7" fill="#FACC15" />
+  <rect x="96" y="198" width="64" height="10" rx="5" fill="#94A3B8" />
+
+  <!-- Motion Spark Accent (Top Right) -->
+  <path d="M214 54L219 68L233 73L219 78L214 92L209 78L195 73L209 68L214 54Z" fill="#FACC15" />
+  <circle cx="42" cy="168" r="7" fill="#14B8A6" />
+</svg>
