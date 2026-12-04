@@ -1,12 +1,12 @@
 {
   "name": "shorts-explainer",
   "displayName": "Shorts Explainer Studio",
-  "version": "1.0.0",
-  "description": "Create vertical 9:16 animated educational YouTube Shorts, Reels, and TikToks programmatically with Remotion, Gemini TTS voiceover, acoustic word-level captions, and customizable brand outros.",
+  "version": "2.2.1",
+  "description": "Create broadcast-grade vertical 9:16 educational YouTube Shorts, Reels, and TikToks across 4 visual engines: Blender 4.2 3D X-Ray Product Anatomy + Editorial Data Cards, Photorealistic Hybrid Cinema (Pixabay/Pexels HD B-roll + DSLR/Octane plates), Procedural 2D-in-3D Three.js Cartoon, or Expressive 2D Dialogue Story + 3D Backdrops. Includes Gemini TTS, acoustic word-level captions, -15 LUFS DSP mastering, automated frame QA, and customizable brand outros.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Mulai shorts edukasi 9:16 tentang topik pilihan saya",
-    "Buat video Shorts kartun karakter debunk mitos teknologi dengan dialog 2 pembicara",
-    "Start a vertical explainer Short with acoustic word-level kinetic subtitles"
+    "Mulai shorts anatomi produk 3D X-Ray Blender + kartu grafik data",
+    "Buat video Shorts kartun dialog 2 pembicara lucu dengan 3D backdrop",
+    "Start a vertical 9:16 Blender 3D X-Ray or Photorealistic explainer Short with -15 LUFS audio"
   ]
 }

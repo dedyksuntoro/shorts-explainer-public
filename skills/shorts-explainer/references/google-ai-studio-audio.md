@@ -141,12 +141,47 @@ python3 <SKILL_DIR>/scripts/generate_bgm.py \
   --output public/bgm.mp3
 ```
 
-In Remotion, duck BGM under narration (`0.11`) and swell smoothly during the
-non-VO Brand Outro (`0.24`) with a clean 1-second fade-out at the end.
+In Remotion, duck BGM under narration (`0.11–0.13`) and swell smoothly during the
+non-VO Brand Outro (`0.24–0.30`) with a clean 1-second fade-out at the end.
 
 ---
 
-## 5. Manual Web Fallback (No API Key)
+## 5. Broadcast Audio Mastering & Procedural SFX (`master_audio.py`)
+
+For cinema-grade sound design, create a frame-accurate JSON cue sheet
+(`audio-cues.json`) locked to your camera cuts, kicks, and punchline words:
+
+```json
+[
+  { "frame": 18, "sfx": "whoosh", "gainDb": -5.0, "pan": -0.3 },
+  { "frame": 36, "sfx": "kick", "gainDb": -3.0 },
+  { "frame": 97, "sfx": "flash", "gainDb": -2.5 },
+  { "frame": 360, "sfx": "gavel", "gainDb": -4.0, "pan": 0.2 }
+]
+```
+
+Supported procedural SFX types: `whoosh`, `kick`, `flash`, `gavel`, `bell`,
+`clink`, `cyber_beep`, `kaching`, `pop`, `alert`, `success`, `riser`.
+
+Then mix VO + auto-ducked BGM + stereo SFX and normalize to broadcast
+**-15.0 LUFS** (`True Peak <= -1.2 dBTP`):
+
+```bash
+python3 <SKILL_DIR>/scripts/master_audio.py \
+  --voice public/vo.wav \
+  --bgm public/bgm.wav \
+  --cues audio-cues.json \
+  --outro-pad 4.33 \
+  --output public/master-mix.wav
+```
+
+Uses `scripts/audio_dsp/dsp.py` (BS.1770-4) when `scipy` is installed, and
+automatically falls back to FFmpeg `loudnorm=I=-15:TP=-1.2:LRA=7` + pure-NumPy
+synthesis when `scipy` is not installed.
+
+---
+
+## 6. Manual Web Fallback (No API Key)
 
 If the user prefers using the web UI (`aistudio.google.com`) without an API key:
 1. Generate speech in **Google AI Studio → Generate Speech**, download `.wav`,
