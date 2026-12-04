@@ -11,6 +11,7 @@
 [![Audio](https://img.shields.io/badge/audio--15.0%20LUFS-059669?style=for-the-badge)](#-pipeline-produksi-otomatis)
 [![Stack](https://img.shields.io/badge/Remotion%20%7C%20Blender%204.2%20%7C%20Three.js-0F172A?style=for-the-badge)](#-struktur-repositori)
 [![AI](https://img.shields.io/badge/Gemini%20API-FACC15?style=for-the-badge&logo=google&logoColor=0F172A)](#-prasyarat-instalasi)
+[![License: MIT](https://img.shields.io/badge/license-MIT-10B981?style=for-the-badge)](./LICENSE)
 
 <p>
   <a href="#-4-mode-engine-visual">4 Mode Visual</a> •
@@ -146,10 +147,11 @@ mulai shorts
 ## 📁 Struktur Repositori
 
 <details>
-<summary><strong>Klik untuk melihat daftar lengkap modul, skrip, & template (42 file)</strong></summary>
+<summary><strong>Klik untuk melihat daftar lengkap modul, skrip, & template (43 file)</strong></summary>
 
 ```text
 shorts-explainer-public/
+├── LICENSE                                  # Lisensi Open-Source MIT
 ├── plugin.json                              # Manifest plugin Antigravity (v2.2.1)
 ├── README.md                                # Dokumentasi utama
 ├── .env.example                             # Template API key Gemini (+ opsional Pixabay/Pexels)
@@ -207,5 +209,5 @@ shorts-explainer-public/
 ---
 
 <div align="center">
-  <sub>Dibangun dengan <strong>Remotion</strong>, <strong>Blender 4.2 LTS</strong>, <strong>Three.js</strong>, dan <strong>Google Gemini API</strong> • Lisensi MIT</sub>
+  <sub>Dibangun dengan <strong>Remotion</strong>, <strong>Blender 4.2 LTS</strong>, <strong>Three.js</strong>, dan <strong>Google Gemini API</strong> • <a href="./LICENSE">Lisensi MIT</a></sub>
 </div>
