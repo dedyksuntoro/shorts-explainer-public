@@ -1,143 +1,182 @@
-# Shorts Explainer Studio v2.2.1 (Engine v6) — Public Agent Skill & Plugin
+<div align="center">
 
-Buat video edukasi vertikal **9:16** (`1080×1920` atau 2K `1440×2560`, `30fps`) untuk **YouTube Shorts, Instagram Reels, dan TikTok** secara terprogram dengan **4 Mode Engine Visual** (Blender 4.2 3D X-Ray Anatomi Produk, Photorealistic Hybrid Cinema, Cinema 2D-in-3D Three.js, & Kartun Dialog 2.5D + 3D Backdrop), **Google AI Studio (Gemini API)** *voiceover*, *subtitle* kinetik sinkron akustik per kata, *mastering* audio `-15.0 LUFS`, QA video otomatis per frame, serta *brand outro* yang bisa dikustomisasi.
+<img src="assets/logo.svg" alt="Shorts Explainer Studio Logo" width="88" height="88" />
+
+# Shorts Explainer Studio
+
+**Studio Produksi Video Edukasi Vertikal `9:16` Berbasis AI & Kode — dari Ide hingga MP4 Siap Upload.**
+
+[![Version](https://img.shields.io/badge/version-2.2.1-2563EB?style=for-the-badge)](./plugin.json)
+[![Engine](https://img.shields.io/badge/engine-v6%20%E2%80%A2%204%20Modes-7C3AED?style=for-the-badge)](#-4-mode-engine-visual)
+[![Audio](https://img.shields.io/badge/audio--15.0%20LUFS-059669?style=for-the-badge)](#-pipeline-produksi-otomatis)
+[![Stack](https://img.shields.io/badge/Remotion%20%7C%20Blender%204.2%20%7C%20Three.js-0F172A?style=for-the-badge)](#-struktur-repositori)
+[![AI](https://img.shields.io/badge/Gemini%20API-FACC15?style=for-the-badge&logo=google&logoColor=0F172A)](#-prasyarat-instalasi)
+
+<p>
+  <a href="#-4-mode-engine-visual">4 Mode Visual</a> •
+  <a href="#-pipeline-produksi-otomatis">Arsitektur Pipeline</a> •
+  <a href="#-cara-instalasi">Instalasi</a> •
+  <a href="#-prasyarat-instalasi">Prasyarat</a> •
+  <a href="#-contoh-prompt">Contoh Prompt</a> •
+  <a href="#-kustomisasi-brand--outro">Branding</a>
+</p>
+
+</div>
 
 ---
 
-## ✨ Fitur Utama (v2.2.1 / Engine v6)
-- **Mode 4 — Blender 4.2 3D X-Ray Product Anatomy *(Baru di v6!)*:**
-  - Merender animasi 3D mekanik & *X-Ray cutaway* asli secara *headless* via **Blender 4.2 LTS (`bpy` + EEVEE Next + AgX)** dengan shader cangkang kaca transparan Fresnel (`references/bedah-produk-3d-mode.md`).
-  - Dikomposisikan di **Remotion** (`templates/bedah/BedahProdukUI.tsx`) dengan kartu grafik data putih-krem (`EditorialDataCard`, `AnimatedBarRow`), label callout kuning + garis pointer (`AnatomyCallout`), watermark brand utuh + tag `VISUALISASI 3D`, dan subtitle 2-baris pil gelap sorot kuning (`StackedYellowCaptions`).
-- **Mode 1 — Photorealistic Cinema + Vox/Apple Studio HUD:**
-  - Menggabungkan foto makro DSLR & render *Octane-3D cutaway* fotorealistik 9:16 (bebas teks AI) dan/atau video B-roll HD nyata (`scripts/fetch_broll.py` — Pexels / Pixabay / Wikimedia Commons).
-  - Primitif sinema **Remotion** (`templates/cinema/CinemaPrimitives.tsx`): `CinemaShot` (*exponential Ken Burns dolly*, *micro-breathing*, *rack-focus blur*, *vignette scrim*), `GlassCard` (*frosted glassmorphism HUD* ala Apple Keynote / Vox), `TouchReticleHUD` (radar & garis penunjuk presisi ke objek fisik), serta transisi kilat optik `CinemaLightFlash`.
-- **Mode 2 — Cinema 2D-in-3D Procedural Engine *(Three.js Kartun 3D)*:**
-  - Dunia 3D prosedural berbasis **Three.js + React Three Fiber** dengan *Black Ink Outline Shader* (`ink.ts`), *Two-Pass Thin-Lens DOF* (`lensblur.ts`), *Selective HDR Bloom*, *7-Knot Color Grading* (`grade.ts`), karakter 2.5D *lit billboard* (`toon.ts`, `cardshade.ts`), dan kamera 3D multi-angle (`camera.ts`).
-- **Mode 3 — Fast 2.5D Story & Infographic Mode:**
-  - Render CPU cepat dengan karakter SVG + *backdrop* 3D + gerak bibir otomatis (*audio-reactive lip-flap*), *cutaway*, dan *split-screen*.
-- **100% Sinkronisasi Suara ↔ Subtitle + 2 Gaya Caption:**
-  - `gemini-3.8-flash-lite-tts` / `gemini-3.8-flash-tts` (`--single-call` multi-pembicara & `speech_metadata`) + timestamp akustik per kata via `gemini-3.5-transcribe`.
-  - Pilih gaya **Comic Pop Stroke** (`Poppins 900` putih + outline hitam `7px` + ekspor *Transparent VP9 WebM* / *Green Screen MP4*) atau **Kinetic Yellow Chip**.
-- **Broadcast Audio Mastering (`-15.0 LUFS`) & Automated Frame QA:**
-  - `master_audio.py`: 12 efek suara prosedural (*whoosh, kick, flash, gavel, bell, clink, cyber_beep, kaching, pop, alert, success, riser*) + *auto-ducking* BGM + normalisasi siaran **-15.0 LUFS (`<= -1.2 dBTP`)**.
-  - `short_qa.py`: Audit otomatis setiap frame MP4 (deteksi *black/white/frozen/pop frame*, loudness `ebur128`, dan *contact sheet* `10×6`).
-- **Brand Watermark & Outro Fleksibel:**
-  - Isi logo & kontak channel Anda sendiri sekali di `brand-config.json`, atau lewati untuk memakai kartu CTA komentar generik.
+## Mengapa Shorts Explainer Studio?
+
+Sebagian besar generator video AI menghasilkan *slideshow* kaku, *subtitle* meleset dari suara, dan volume audio tidak konsisten. **Shorts Explainer Studio** menyatukan kekuatan **Remotion**, **Blender 4.2 LTS**, **Three.js**, dan **Google Gemini API** dalam satu alur kerja agen terstruktur dengan standar produksi siaran:
+
+| Standar Kualitas | Bagaimana Sistem Ini Menjaminnya |
+| :--- | :--- |
+| **100% Sinkronisasi Suara ↔ Subtitle** | Gaya bicara dikirim terpisah lewat `speech_metadata` (tak pernah dibacakan TTS), lalu *timestamp* tiap kata diekstrak secara akustik lewat `gemini-3.5-transcribe` dengan gerbang validasi otomatis. |
+| **Mastering Audio Siaran (`-15.0 LUFS`)** | `master_audio.py` meramu narasi, 12 efek suara prosedural (*whoosh, cyber_beep, pop, alert, success, kaching*, dll.), serta BGM *auto-ducked* sesuai standar loudness YouTube Shorts, Reels, & TikTok (`TP <= -1.2 dBTP`). |
+| **Visual QA Berlapis** | Agen wajib memeriksa *still* setiap *beat* sebelum render penuh, lalu `short_qa.py` mengaudit setiap frame MP4 (deteksi frame hitam/putih tak terencana, *frozen span*, *loudness* `ebur128`, & *contact sheet* per 2 detik). |
+| **100% Orisinal & Brand-Ready** | Mendukung kustomisasi nama channel, logo, kontak, & outro lewat `brand-config.json` (atau kartu CTA komentar generik tanpa info kontak). |
 
 ---
 
-## 📋 Prasyarat Instalasi (Wajib Disiapkan Pengguna)
+## 🎨 4 Mode Engine Visual
 
-Pastikan 3 syarat berikut sudah tersedia di komputer Anda:
+Pilih gaya visual paling cocok dengan karakter channel dan topik video Anda — semuanya mendukung resolusi **`1080×1920`** (Full HD) maupun **`1440×2560`** (2K) `30fps`:
 
-### 1. Node.js (v18 atau lebih baru)
-Digunakan oleh **Remotion** (+ Three.js / `postprocessing` jika memakai mode 2D-in-3D) untuk merender video MP4.
-- Cek versi: `node -v` dan `npx -v`
-- Unduh di: https://nodejs.org/
+| Mode | Gaya Visual & Keunggulan | Cocok Untuk | Estimasi Render |
+| :--- | :--- | :--- | :---: |
+| **Mode 1 — Photorealistic Hybrid Cinema + Studio HUD** | Memadukan **klip video HD B-roll nyata** (Pixabay / Pexels via `fetch_broll.py`) + *plate* foto DSLR makro / Octane-3D, *exponential Ken Burns dolly*, *rack-focus blur*, kartu kaca buram (*frosted glassmorphism* `GlassCard`), & radar presisi (`TouchReticleHUD`). | Fakta sains, teknologi harian, dokumenter singkat bergaya modern. | ~1,5 menit |
+| **Mode 2 — Cinema 2D-in-3D Procedural Three.js** | Dunia 3D prosedural penuh di Three.js dengan *Black Ink Outline Shader*, *Two-Pass Thin-Lens Depth of Field*, *Selective HDR Bloom*, *7-Knot Color Grading*, karakter komik 2.5D *lit billboard*, & kamera 3D multi-angle. | Cerita kartun 3D independen & edukasi bergaya komik sinematik. | ~10–14 menit |
+| **Mode 3 — Kartun Dialog 2.5D + 3D Backdrop** | Karakter 2D ekspresif dengan gerak bibir otomatis (*audio-reactive lip-flap*), dialog cepat 2 pembicara, kamera multi-angle (*snap-zoom, Reverse OTS, whip-pan*) di atas *3D backdrop* cerah, cutaway animasi, & *split-screen*. | Debunk mitos, komedi edukasi, storytelling ringan & *relatable*. | ~1 menit |
+| **Mode 4 — Blender 4.2 3D X-Ray Product Anatomy** | Animasi mekanik & **cangkang X-Ray transparan (Fresnel PBR)** asli yang dirender *headless* di **Blender 4.2 LTS (`bpy` + EEVEE Next + AgX)**, dikomposisikan dengan kartu grafik data putih-krem (`EditorialDataCard`), callout kuning, & subtitle 2-baris. | Ulasan anatomi produk, simulasi hitungan biaya/umur pakai, perbandingan hardware & fisika terapan. | ~3 menit *(Remotion)* + Blender 3D |
 
-### 2. Python 3 (v3.10+) & FFmpeg
-Digunakan untuk skrip *voiceover*, transkripsi kata akustik, pengunduh B-roll, *mastering* audio `-15 LUFS`, dan QA video otomatis (`short_qa.py`).
-- Paket Python yang disarankan: `pip install numpy pillow` *(opsional `scipy` untuk filter DSP lanjutan; tanpa `scipy` otomatis memakai fallback NumPy + FFmpeg `loudnorm`)*.
-- Cek versi:
-  ```bash
-  python3 --version
-  ffmpeg -version
-  ffprobe -version
-  ```
-- Instalasi FFmpeg:
-  - **Ubuntu / Debian:** `sudo apt install ffmpeg`
-  - **macOS (Homebrew):** `brew install ffmpeg`
-  - **Windows (Winget):** `winget install Gyan.FFmpeg`
+---
 
-### 3. API Key Google AI Studio (`GEMINI_API_KEY`) *(+ Opsional Pixabay B-Roll API)*
-Digunakan untuk *voiceover* (TTS) dan sinkronisasi *subtitle* akustik per kata.
-1. Ambil API key gratis di https://aistudio.google.com/apikey.
-2. Di folder proyek video Anda nanti, salin `.env.example` menjadi `.env` (atau set sebagai *environment variable*):
-   ```env
-   GEMINI_API_KEY=isi-api-key-google-ai-studio-anda-di-sini
-   # Rekomendasi untuk klip video HD B-roll nyata (gratis & instan di pixabay.com/api/docs/):
-   # PIXABAY_API_KEY=isi-api-key-pixabay-anda
-   # Opsional fallback jika sudah punya key Pexels lama:
-   # PEXELS_API_KEY=isi-api-key-pexels-anda
-   ```
-   > **Keamanan:** Jangan pernah meng-commit atau membagikan file `.env` Anda ke publik.
+## ⚙️ Pipeline Produksi Otomatis
+
+```mermaid
+flowchart LR
+    A["Phase 0\nKickoff & Cek Prasyarat"] --> B["Phase 1\nStoryboard & Naskah Orisinal"]
+    B --> C["Phase 2\nGemini TTS + Transcribe\n+ Master -15.0 LUFS"]
+    C --> D["Phase 3\nVisual Engine (Mode 1–4)\n+ Inspeksi Still per Beat"]
+    D --> E["Phase 4\nRender MP4 1080×1920\n+ Audit short_qa.py"]
+    E --> F["Final 9:16 MP4\nSiap Upload"]
+```
 
 ---
 
 ## 🚀 Cara Instalasi
 
-Pilih salah satu cara sesuai tools yang Anda gunakan:
+Pilih metode instalasi sesuai agen coding yang Anda gunakan:
 
-### Opsi A — Instal dari GitHub (Antigravity CLI)
+### Opsi A — Antigravity CLI *(Direkomendasikan)*
 ```bash
-agy plugin install https://github.com/<username>/<nama-repo>
+agy plugin install https://github.com/dedyksuntoro/shorts-explainer-public
 ```
 
-### Opsi B — Instal Lintas-Agent (Antigravity, Claude Code, Cursor, Codex)
+### Opsi B — Lintas-Agent *(Antigravity, Claude Code, Cursor, Codex)*
 ```bash
-npx skills add <username>/<nama-repo> -g
+npx skills add dedyksuntoro/shorts-explainer-public -g
 ```
 
-### Opsi C — Ekstrak Manual (dari file `.zip`)
-- **Pasang sebagai Plugin Global (Antigravity):**
-  Ekstrak seluruh isi folder plugin ke `~/.gemini/config/plugins/shorts-explainer/`
-- **Atau pasang langsung sebagai Skill Global:**
-  Salin folder `skills/shorts-explainer/` ke `~/.gemini/config/skills/shorts-explainer/`
-- **Atau khusus 1 proyek saja:**
-  Salin folder `skills/shorts-explainer/` ke `<folder-proyek-anda>/.agents/skills/shorts-explainer/`
+### Opsi C — Instalasi Manual (Clone / ZIP)
+- **Plugin Global Antigravity:** ekstrak isi repositori ini ke `~/.gemini/config/plugins/shorts-explainer/`
+- **Skill Global:** salin folder `skills/shorts-explainer/` ke `~/.gemini/config/skills/shorts-explainer/`
+- **Khusus 1 Proyek:** salin folder `skills/shorts-explainer/` ke `<proyek-anda>/.agents/skills/shorts-explainer/`
 
 ---
 
-## 🎨 Kustomisasi Brand, Logo & Outro (Opsional)
+## 📋 Prasyarat Instalasi
 
-1. **Cara Permanen (Isi Sekali untuk Semua Video):**
-   - Taruh file logo Anda (`logo.png` atau `logo.svg`, 1:1) ke `skills/shorts-explainer/resources/logo.png`
-   - Edit `skills/shorts-explainer/resources/brand-config.json`: ubah `"enabled": true`, isi `brandName`, `watermarkLabel`, `"logoFile": "logo.png"`, dan daftar `contacts`.
-2. **Cara Cepat per Video:**
-   - Cukup ketik `"mulai shorts"` dan isi atau lewati branding saat sesi interaktif di Phase 0.
+Saat Anda mengetik `"mulai shorts"`, agen akan otomatis memeriksa kesiapan prasyarat berikut di komputer Anda:
+
+1. **Node.js `>= 18`** *(Wajib — mesin render Remotion)*
+   - Cek: `node -v && npx -v` · Unduh: [nodejs.org](https://nodejs.org/)
+2. **Python `>= 3.10` & FFmpeg** *(Wajib — VO, transkripsi, mastering `-15 LUFS`, & QA)*
+   - Paket Python: `pip install numpy pillow` *(opsional `scipy`; tanpa `scipy` otomatis memakai fallback NumPy + FFmpeg `loudnorm`)*
+   - Instal FFmpeg:
+     - **Arch Linux:** `sudo pacman -S ffmpeg`
+     - **Ubuntu / Debian:** `sudo apt install ffmpeg`
+     - **macOS:** `brew install ffmpeg`
+     - **Windows:** `winget install Gyan.FFmpeg`
+3. **API Key Google AI Studio (`GEMINI_API_KEY`)** *(Wajib untuk TTS & sinkronisasi subtitle)*
+   - Ambil gratis di [aistudio.google.com/apikey](https://aistudio.google.com/apikey), lalu salin `.env.example` menjadi `.env` di folder proyek video Anda:
+     ```env
+     GEMINI_API_KEY=isi-api-key-google-ai-studio-anda
+
+     # Opsional (Gratis & Instan) — untuk klip video HD B-roll nyata di Mode 1:
+     # Login di pixabay.com lalu buka https://pixabay.com/api/docs/
+     # PIXABAY_API_KEY=isi-api-key-pixabay-anda
+     ```
+4. **Blender 4.2 LTS** *(Opsional — hanya diperlukan jika memakai **Mode 4: 3D X-Ray Product Anatomy**)*
+   - Bisa dipasang langsung lewat *package manager* OS atau versi *portable* dari [blender.org](https://www.blender.org/download/lts/4-2/).
+
+> **Keamanan:** Jangan pernah meng-commit atau membagikan file `.env` Anda ke repositori publik.
 
 ---
 
-## ▶️ Cara Menggunakan
+## 💬 Contoh Prompt
 
-Buka Antigravity (atau agent coding Anda), lalu kirim prompt seperti:
-- `"mulai shorts"` *(agen otomatis mengecek prasyarat 1–3 & memandu pilihan Mode Photorealistic Cinema / 2D-in-3D / 2.5D, gaya subtitle, dan branding)*
-- `"Buatkan video Shorts fotorealistik ala Veritasium/Apple tentang kenapa layar HP bisa disentuh pakai sosis dengan audio -15 LUFS"`
-- `"Start a vertical Photorealistic Cinema explainer Short with frosted glass HUD and Comic Stroke subtitles"`
+Setelah terpasang, cukup buka agen Anda dan kirim salah satu prompt berikut:
+
+```text
+mulai shorts
+```
+> Agen akan mengecek prasyarat secara otomatis dan memandu pilihan topik, mode visual (1–4), gaya subtitle, serta branding.
+
+**Atau langsung spesifik sesuai Mode Visual:**
+- **Mode 4 (Blender 3D X-Ray + Grafik Data):**
+  > *"Buatkan video Shorts 9:16 Mode 4 Blender 3D X-Ray tentang perbandingan SSD vs HDD 1 TB lengkap dengan simulasi umur pakai dan kartu grafik data."*
+- **Mode 3 (Kartun Dialog Lucu + 3D Backdrop):**
+  > *"Buat video Shorts Mode 3 kartun dialog 2 pembicara lucu debunk mitos charger HP semalaman dengan audio -15 LUFS."*
+- **Mode 1 (Photorealistic Hybrid Cinema):**
+  > *"Start a vertical 9:16 Photorealistic Cinema Short using Pixabay B-roll + frosted glass HUD about how fiber optic internet works."*
 
 ---
 
-## 📁 Struktur Paket
+## 🎯 Kustomisasi Brand & Outro
+
+1. **Konfigurasi Permanen (Isi Sekali untuk Semua Video):**
+   - Simpan logo channel Anda (`1:1`, PNG/SVG) ke `skills/shorts-explainer/resources/logo.png`
+   - Edit `skills/shorts-explainer/resources/brand-config.json`: ubah `"enabled": true`, lalu isi `brandName`, `watermarkLabel`, `"logoFile": "logo.png"`, dan tautan kontak/media sosial Anda.
+2. **Tanpa Branding / Cepat per Video:**
+   - Biarkan `"enabled": false` — video otomatis ditutup dengan **Kartu CTA Komentar Generik** yang bersih tanpa informasi kontak pribadi.
+
+---
+
+## 📁 Struktur Repositori
+
+<details>
+<summary><strong>Klik untuk melihat daftar lengkap modul, skrip, & template (42 file)</strong></summary>
 
 ```text
 shorts-explainer-public/
-├── plugin.json                              # Manifest plugin Antigravity (v2.1.0)
-├── README.md                                # Panduan lengkap ini
-├── .env.example                             # Template API key Google AI Studio (+ opsional Pexels/Pixabay)
+├── plugin.json                              # Manifest plugin Antigravity (v2.2.1)
+├── README.md                                # Dokumentasi utama
+├── .env.example                             # Template API key Gemini (+ opsional Pixabay/Pexels)
 ├── .gitignore
 ├── assets/
-│   └── logo.svg                             # Ikon plugin generik
+│   └── logo.svg                             # Ikon plugin
 └── skills/
     └── shorts-explainer/
-        ├── SKILL.md                         # Instruksi utama alur kerja agen (v5)
+        ├── SKILL.md                         # Instruksi utama alur kerja agen (Engine v6)
         ├── references/
-        │   ├── bedah-produk-3d-mode.md      # Panduan Mode 4 Blender 4.2 3D X-Ray & Kartu Grafik Data
-        │   ├── cinema-photoreal-mode.md     # Panduan Mode 1 Photorealistic Cinema + Vox/Apple HUD
-        │   ├── engine-2d-in-3d.md           # Panduan Mode 2 Three.js 2D-in-3D, Shader & Camera Grammar
-        │   ├── brand-outro.md               # Aturan tata letak outro & watermark kustom
-        │   ├── character-story-mode.md      # Panduan Mode 3 kartun 2.5D & multi-angle camera rig
+        │   ├── bedah-produk-3d-mode.md      # Panduan Mode 4: Blender 4.2 3D X-Ray + Editorial Data Cards
+        │   ├── cinema-photoreal-mode.md     # Panduan Mode 1: Photorealistic Hybrid Cinema + Studio HUD
+        │   ├── engine-2d-in-3d.md           # Panduan Mode 2: Three.js 2D-in-3D, Shader & Camera Grammar
+        │   ├── character-story-mode.md      # Panduan Mode 3: Kartun 2.5D Dialog & Multi-Angle Camera Rig
         │   ├── google-ai-studio-audio.md    # Referensi Gemini TTS, Transcribe, BGM & -15 LUFS Mastering
-        │   └── visual-components.md         # Standar kontras, cutaway, & subtitle kinetik
+        │   ├── visual-components.md         # Standar kontras, cutaway, & subtitle kinetik
+        │   └── brand-outro.md               # Tata letak outro & watermark kustom
         ├── resources/
         │   ├── README.md
         │   └── brand-config.json            # Template konfigurasi brand pengguna
         ├── templates/
-        │   ├── bedah/
+        │   ├── bedah/                       # Mode 4: Blender 4.2 X-Ray & Remotion Editorial UI
         │   │   ├── BedahProdukUI.tsx        # EditorialDataCard, AnimatedBarRow, AnatomyCallout, StackedYellowCaptions
         │   │   └── blender_xray_starter.py  # Skrip Blender 4.2 bpy 3D X-Ray starter (EEVEE Next + AgX)
-        │   ├── cinema/
+        │   ├── cinema/                      # Mode 1: Photorealistic Motion & Glass HUD
         │   │   └── CinemaPrimitives.tsx     # CinemaShot, GlassCard, CinemaLightFlash, TouchReticleHUD
-        │   └── engine3d/                    # Modul Three.js 2D-in-3D siap pakai (MIT)
+        │   └── engine3d/                    # Mode 2: Modul Three.js 2D-in-3D siap pakai (MIT)
         │       ├── BridgeTemplate.tsx
         │       ├── CaptionOverlay.tsx
         │       ├── camera.ts
@@ -151,14 +190,22 @@ shorts-explainer-public/
         │       ├── shade.ts
         │       └── toon.ts
         └── scripts/
-            ├── fetch_broll.py               # Pengunduh HD B-Roll (Pexels / Pixabay / Wikimedia Commons)
+            ├── fetch_broll.py               # Pengunduh HD B-Roll (Pixabay / Pexels / Wikimedia)
             ├── generate_vo.py               # Gemini TTS (--single-call multi-speaker + mouth energy)
             ├── align_captions.py            # gemini-3.5-transcribe word timestamps + Sync Gate
-            ├── master_audio.py              # Procedural SFX + auto-ducked BGM -> -15 LUFS master WAV
-            ├── short_qa.py                  # Automated frame-by-frame QA + ebur128 + 2s contact sheets
-            ├── render_batch.mjs             # Cross-platform 3-Phase Remotion runner (stills/previews/video/captions)
-            ├── generate_asset.py            # Nano Banana 2.1 hero asset generator
-            ├── generate_bgm.py              # Lyria 3.5 + stereo synth BGM generator
-            ├── generate_sfx.py              # Standalone micro-SFX WAV generator
-            └── audio_dsp/                   # MIT DSP library (dsp.py, sfx_gen.py, instruments.py)
+            ├── master_audio.py              # Procedural SFX + auto-ducked BGM -> -15.0 LUFS WAV
+            ├── short_qa.py                  # Audit otomatis per frame + ebur128 + contact sheets
+            ├── render_batch.mjs             # Runner Remotion 3-Phase lintas OS
+            ├── generate_asset.py            # Generator hero asset
+            ├── generate_bgm.py              # Generator BGM
+            ├── generate_sfx.py              # Generator micro-SFX WAV
+            └── audio_dsp/                   # Pustaka DSP audio prosedural (MIT)
 ```
+
+</details>
+
+---
+
+<div align="center">
+  <sub>Dibangun dengan <strong>Remotion</strong>, <strong>Blender 4.2 LTS</strong>, <strong>Three.js</strong>, dan <strong>Google Gemini API</strong> • Lisensi MIT</sub>
+</div>
