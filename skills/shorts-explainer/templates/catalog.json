@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "Studio Cutaway visual template adopted from zeative/motion-educator (MIT). templates/cutaway/ holds its look lines, engine settings, CSS skin, and golden verification stills.",
+  "templates": [
+    {
+      "key": "cutaway",
+      "name": "Studio Cutaway",
+      "medium": "3D",
+      "mode": "Photoreal 3D",
+      "status": "ready"
+    }
+  ]
+}

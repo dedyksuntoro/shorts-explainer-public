@@ -1,269 +1,113 @@
 ---
 name: shorts-explainer
-description: >-
-  Creates vertical 9:16 educational explainer videos (YouTube Shorts, Reels,
-  TikTok) programmatically using Remotion with 3 visual modes: Photorealistic
-  Cinema + Vox/Apple Studio HUD (DSLR/Octane-3D plates & HD B-roll + frosted
-  glassmorphism), Procedural 2D-in-3D Three.js Cartoon Engine, or Fast 2.5D
-  Story/Infographic. Includes Google AI Studio (Gemini API) multi-speaker
-  voiceover, acoustic word-level kinetic subtitles, procedural SFX broadcast
-  mastering (-15 LUFS), automated frame QA, and customizable brand outros. Use
-  this skill when the user says "start shorts", "mulai shorts", or asks to
-  create a realistic educational Short, animated explainer video, or vertical
-  documentary clip.
+description: Create photorealistic 3D Studio Cutaway educational explainer videos and vertical 9:16 Shorts (YouTube Shorts, Reels, TikTok) or landscape 16:9 explainers using the Motion Educator Studio Cutaway engine (Three.js PBR, GSAP timeline, Playwright CDP, FFmpeg bloom & grain, storyboard-first workflow). Rebuilds real devices, gadgets, machines, and anatomy in 3D with clean cutaway slices, exploded views, pinned glass callouts, one-take narration (Google Gemini TTS or ElevenLabs), composed/library music, measured -14 LUFS mastering, and automated quality review. Use when the user says "start shorts", "mulai shorts", or asks for an educational explainer video, "how does X work", "cara kerja X", or a 3D Studio Cutaway clip.
+argument-hint: "[a topic, language (id/en), and optional format (portrait 9:16 default or landscape 16:9)]"
 ---
 
-# Shorts Explainer Video Skill (v5 — Public Edition)
+# Shorts Explainer — Studio Cutaway Edition
 
-Build repeatable, broadcast-grade 9:16 vertical educational explainer videos
-(`1080×1920` or optional 2K `1440×2560`, `30fps`, ~35–70s) using **Remotion**
-with **three production-proven visual engines** + **Google AI Studio (Gemini
-Interactions API)** + **Broadcast Audio Mastering (`-15.0 LUFS`)** +
-**Automated Frame-by-Frame QA (`short_qa.py`)**.
+Adopted cleanly from [`zeative/motion-educator`](https://github.com/zeative/motion-educator) (MIT), specialized exclusively for the **Studio Cutaway** photorealistic 3D template.
 
-> **Portable Path Convention:** Whenever commands below reference `<SKILL_DIR>`,
-> resolve `<SKILL_DIR>` to the directory containing this `SKILL.md` file (e.g.,
-> via relative links `[scripts/generate_vo.py](./scripts/generate_vo.py)`).
+You make short educational films (20 to 120 seconds, default portrait `1080×1920` Shorts or optional landscape `1920×1080`) that look expensive and teach one thing well. The film is a web page with one paused GSAP timeline: every frame is drawn by seeking it in headless Chromium (WebGL2 + Three.js PBR), so nothing is ever dropped and any 4-second segment can be fixed and re-rendered on its own.
 
----
+## The Visual Standard: Studio Cutaway
 
-## Core Quality Guarantees (Non-Negotiable)
+Every film uses the **Studio Cutaway** template (`templates/cutaway/`):
+- **Read `templates/cutaway/template.md` before building** and follow every line in every shot.
+- **Background & lighting:** Dark graphite studio (`#0b0b0c` to `#19191b`) with subtle perspective floor reflections, upper-side key light, crisp back rim light, soft fill, and moving accent light (`#ffb90e` amber gold / `#3fe0ff` cyan) highlighting the active component.
+- **Photoreal 3D replicas:** Real objects rebuilt at true proportions from blueprints, patents, and teardowns with PBR materials (brushed metal, moulded plastic, glass, PCB, coils, fabric) using `kit/engine/stage3d.js` and `kit/engine/parts3d.js` (or real human anatomy via `kit/tools/anatomy.mjs`, `kit/engine/body3d.js`, `kit/engine/tissue3d.js`). Clean cutaway slices and exploded views — never flat icons, cartoon shading, or primitive boxes standing in for real parts.
+- **Typography & Captions:** `Sora` metallic headings, `Inter` captions & glass-chip callout labels pinned with thin leader lines, `JetBrains Mono` for numbers. Portrait captions: 2–3 bold words at a time synced to the spoken word, active word lit, key word in accent color, inside mobile safe areas.
+- **Finishing pass:** FFmpeg bloom (`0.34`) + per-frame fine film grain (`5`), verified against `templates/cutaway/golden/` with `node kit/tools/lookmatch.mjs films/NAME`.
+- **Original branding:** Keep all copywriting and narration 100% original. Never imitate catchphrases from other channels.
 
-1. **100% Audio ↔ Caption ↔ Visual Sync:**
-   - NEVER prepend speaking style instructions into TTS narration text (that
-     makes TTS read the instructions aloud). Always pass style via structured
-     `speech_metadata` annotations using [scripts/generate_vo.py](./scripts/generate_vo.py).
-   - NEVER ask a general text LLM to guess millisecond word timestamps over long
-     audio. Always use [scripts/align_captions.py](./scripts/align_captions.py)
-     (`gemini-3.5-transcribe` with native `timestamp_granularities: ["word"]`)
-     and pass its strict Audio-vs-Script Verification Gate before rendering.
-2. **4 Golden Rules of Visual Craft (Understandable on Mute):**
-   - **Realism & Grounding:** For real-world/tech topics, prefer **Mode 1
-     (Photorealistic Cinema)** — real DSLR macro/Octane-3D plates or HD B-roll
-     with optical depth-of-field and surface-locked HUD reticles. For stylized
-     cartoons, keep grounded contact shadows and zero floating primitives.
-   - **Motivated Lighting & Contrast:** High figure-ground contrast driven by
-     natural optics (golden hour, studio key lights, OLED glow, bokeh scrims) —
-     ban flat plastic blocks or muddy dark-on-dark cards.
-   - **Zero Text Baked Into Generated Plates:** Keep all AI-generated plates
-     100% clean photography / 3D renders (`no text, no watermark`); render every
-     title, telemetry reticle, and caption via Remotion React (`GlassCard`,
-     `TouchReticleHUD`, `DualCaptionOverlay`).
-   - **Dynamic Multi-Angle Camera:** Zero static holds (`>= 12f` frozen spans
-     fail QA). Every shot uses continuous exponential Ken Burns dolly +
-     micro-breathing (`CinemaShot`), rack-focus entry blur, optical light-leak
-     flashes (`CinemaLightFlash`), or 3D camera glides.
-3. **Mandatory Per-Beat Visual QA & Automated Final QA Gate:**
-   - Visually inspect **at least 1 still frame per beat (5–9 PNG/JPGs)** via
-     `read_file` BEFORE rendering the full video.
-   - Run [scripts/short_qa.py](./scripts/short_qa.py) on the final rendered MP4
-     to verify zero unexpected black/white/frozen/pop frames and broadcast
-     loudness (`-14` to `-16 LUFS`).
+Read only the reference your current step needs:
 
----
+| Step | Read |
+| --- | --- |
+| Visual standard (Studio Cutaway line-by-line) | `templates/cutaway/template.md` |
+| Deciding what to teach and in what order | `references/pedagogy.md` |
+| Writing and drawing the storyboard (the gate) | `references/storyboard.md` |
+| House look (graphite, glass, metal type, portrait safe area) | `references/look.md` |
+| Building real 3D replicas, cutaways, & directing the camera | `references/detail.md` |
+| Building the film with the kit & motion craft | `references/engine.md`, then `references/motion.md` |
+| Writing natural spoken narration (Indonesian & English) | `references/narration.md` |
+| Performing one-take narration & cutting the film to it | `references/voice.md` |
+| Music, sound effects, and -14 LUFS mix | `references/sound.md` |
+| Checking the render & independent review | `references/review.md` |
 
-## Choose Your Visual Engine Mode
+## What Never Bends
 
-| Mode | Best For | Key Modules |
-| :--- | :--- | :--- |
-| **1. Photorealistic Cinema + Vox/Apple Studio HUD** *(Real Motion Hybrid)* | Realistic Apple-Keynote / Veritasium / MKBHD vertical explainers combining DSLR macro & Octane-3D cutaway plates (`image-generator`) and real HD B-roll (`fetch_broll.py` — Pixabay/Pexels) with frosted glassmorphism `GlassCard`s, precision `TouchReticleHUD` trackers, exponential Ken Burns dolly, rack-focus blur, and optical light-leak flashes | [references/cinema-photoreal-mode.md](./references/cinema-photoreal-mode.md), [templates/cinema/CinemaPrimitives.tsx](./templates/cinema/CinemaPrimitives.tsx), [scripts/fetch_broll.py](./scripts/fetch_broll.py) |
-| **2. Cinema 2D-in-3D Procedural Engine** *(Stylized 3D Cartoon)* | Stylized cartoon stories inside procedural Three.js 3D sets with black ink outlines, thin-lens DOF, lit 2.5D character billboards, and 3D camera choreography | [references/engine-2d-in-3d.md](./references/engine-2d-in-3d.md) & [templates/engine3d/](./templates/engine3d/) |
-| **3. Fast 2.5D Story / Studio Explainer** *(Funny Cartoon Dialogue)* | Expressive 2D stickman-hybrid characters with audio-reactive lip-flap over stylized Pixar-3D room backdrops, multi-angle cartoon camera rig, animated cutaways, and split-screen comparisons | [references/character-story-mode.md](./references/character-story-mode.md) & [references/visual-components.md](./references/visual-components.md) |
-| **4. Blender 4.2 3D X-Ray Product Anatomy** *(Flagship Engineering Cutaway)* | High-trust consumer-physics & product-anatomy explainers combining headless **Blender 4.2 LTS PBR 3D X-Ray mechanical animations (`bpy`)** with white-cream editorial stacked bar charts (`EditorialDataCard`), yellow technical callouts (`AnatomyCallout`), and 2-line stacked yellow subtitles (`StackedYellowCaptions`). **Always write 100% original brand copywriting & taglines — never imitate catchphrases from reference channels!** | [references/bedah-produk-3d-mode.md](./references/bedah-produk-3d-mode.md) & [templates/bedah/BedahProdukUI.tsx](./templates/bedah/BedahProdukUI.tsx) |
+1. **Storyboard first, and it is drawn.** No film code is written until `storyboard.json` passes `node kit/tools/storyboard.mjs films/NAME --png` with **0 errors** and the user has seen and approved the drawn board (unless they explicitly asked for an unattended run).
+2. **True, with sources.** Every number and claim on screen lives in `storyboard.json` `facts` with its source and arithmetic. A bar or meter that represents a number is computed from that number.
+3. **It explains itself on mute.** Pictures, cutaway mechanisms, labels, and captions carry the full lesson; voice and sound make it land.
+4. **One clock.** Every animated value is a function of the paused GSAP timeline (`window.__timelines.root`). No CSS animations, no `requestAnimationFrame` loops, no `Date.now()`, no unseeded randomness.
+5. **The storyboard is the source of time.** Shot starts, ends, captions, and chapter rails are read from `storyboard.json`. When narrated, the recorded one-take performance writes those times (`kit/audio/voice.mjs`).
+6. **You do not grade your own work.** Inspect stills of every shot while building (`--stills`), run automated measurements (`check.mjs` & `lookmatch.mjs`), and perform an independent review (`references/review.md`) before delivering.
+7. **One-take narration.** Write the full script as natural spoken talk, record it once start-to-finish, and cut the film to the voice — never sentence-by-sentence robotic clips.
+8. **Real things are built, not symbolised, and the camera is directed.** Research real proportions and internals from references/teardowns; build real parts in 3D; give every 3D shot a deliberate camera move (orbit, push-in, macro focus, exploded reveal) that tracks the part being named.
+9. **Say what was not checked.** State clearly that audio mix loudness was verified by measurement (`-14 LUFS`, `TP < -1 dBFS`), note what a human should listen for, and deliver a `-music-only.mp4` beside the full mix.
 
----
+## Workflow
 
-## Workflow Overview
+### 0. Workspace Setup
+The kit is copied into the user's film workspace (never run directly inside the skill folder):
 
-0. **Interactive Kickoff & Prerequisite Check (`start` / `mulai`)** — Verify
-   the 3 prerequisites (Node.js, Python 3 + FFmpeg, `GEMINI_API_KEY`) and gather
-   missing creative & brand inputs before writing code.
-1. **Beat-by-Beat Storyboard & Script** — Lock exact spoken script, distinct
-   multi-angle visual beats, and Comment CTA.
-2. **Voiceover, Acoustic Word Timestamps & Studio Audio Mastering** — Generate
-   VO (`--single-call` multi-speaker or beat mode), sync word timestamps via
-   `gemini-3.5-transcribe`, synthesize procedural SFX + auto-ducked BGM, and
-   master to **-15.0 LUFS (`<= -1.2 dBTP`)** via `scripts/master_audio.py`.
-3. **Visual Assembly** — Generate/fetch clean 9:16 photorealistic cinema plates
-   / HD B-roll (Mode 1) OR build 3D/2.5D scenes (Mode 2/3), sync `<Sequence>`
-   beats to exact word frames, and wire chosen caption style (`comic-stroke` or
-   `kinetic-chip`).
-4. **Visual Stills QA, Final Render & Automated `short_qa.py` Audit** — Inspect
-   every beat still via `read_file`, render final MP4 (`1080×1920` or 2K
-   `1440×2560`), and verify via `short_qa.py` + `ffprobe`.
-
----
-
-## Phase 0: Interactive Kickoff & Prerequisite Check (`start` / `mulai`)
-
-Whenever the user triggers this skill with a short prompt (e.g., `mulai shorts`,
-`start shorts`, `buat video shorts`) or starts their first project:
-
-1. **Do NOT scaffold code or guess the topic yet.**
-2. **Silently verify the 3 user prerequisites** (never print secret values):
-   - **Prasyarat 1 — Node.js (`>= 18`):** Check `node -v` and `npx -v`.
-   - **Prasyarat 2 — Python 3 (`>= 3.10`, `numpy`, `Pillow`) & FFmpeg:** Check
-     `python3 --version`, `ffmpeg -version`, and `ffprobe -version`.
-   - **Prasyarat 3 — `GEMINI_API_KEY`:** Check whether `GEMINI_API_KEY` (and
-     optional `PEXELS_API_KEY` / `PIXABAY_API_KEY` for HD stock B-roll) is set
-     in the shell environment OR in a local `.env` file (never echo keys).
-   - **Brand Outro Config:** Read [resources/brand-config.json](./resources/brand-config.json)
-     to check if the user already configured `"enabled": true` with their own
-     channel name, logo, and social links.
-3. Reply in the user's language:
-   - Report briefly which of the **3 prerequisites** are ready vs missing (if
-     any is missing, give the exact 1-line install command or offer to create
-     `.env` + `.gitignore` so they can paste `GEMINI_API_KEY`).
-   - Ask only for missing creative inputs:
-     - **Ide / Topik Video:** Tentang apa? (Atau tempel naskah mentah + referensi.)
-     - **Mode Visual:**
-       1. *Photorealistic Cinema + Vox/Apple Studio HUD (Rekomendasi Paling Real!)* —
-          visual foto DSLR makro / render Octane 3D sinematik + B-roll HD nyata
-          (`fetch_broll.py`) + gerak kamera *exponential Ken Burns* + *rack-focus*
-          + *light-leak flash* + kartu kaca buram (*frosted glassmorphism HUD*) &
-          reticle presisi ([references/cinema-photoreal-mode.md](./references/cinema-photoreal-mode.md))
-       2. *Cinema 2D-in-3D (Three.js Prosedural)* — dunia kartun 3D prosedural +
-          *ink outline shader* + *Depth of Field* + karakter 2.5D *lit billboard*
-          ([references/engine-2d-in-3d.md](./references/engine-2d-in-3d.md))
-       3. *Story Karakter 2.5D Cepat / Infografis* — karakter 2D *stickman-hybrid*
-          di ruangan 3D *backdrop* + *lip-flap* otomatis ([references/character-story-mode.md](./references/character-story-mode.md))
-     - **Gaya Subtitle:**
-       - *Comic Pop Stroke* (`Poppins 900` putih murni + outline hitam `7px`,
-         micro-pop `1.12×`, tanpa kotak hitam — mendukung ekspor *Transparent WebM*
-         & *Green Screen MP4*), ATAU
-       - *Kinetic Yellow Chip* (pil gelap dengan sorotan kuning 1 kata aktif).
-     - **Audio Narasi (Google AI Studio):** Otomatis via `GEMINI_API_KEY`, manual
-       `.wav`/`.mp3`, atau tanpa audio dulu.
-     - **Branding / Watermark & Outro (opsional):**
-       - Jika [resources/brand-config.json](./resources/brand-config.json) sudah
-         diaktifkan (`"enabled": true`), konfirmasi apakah tetap memakai preset
-         tersebut.
-       - Jika belum (`"enabled": false`), tanyakan apakah user ingin mengisi
-         **Nama Brand/Channel, file Logo (opsional), Website / Sosmed / Kontak**
-         sekarang (bisa disimpan otomatis ke `brand-config.json`), atau cukup
-         pakai **Kartu Ajakan Komentar (CTA) Generik** tanpa info kontak.
-     - **Bahasa, Resolusi & Target Durasi (opsional):** Default mengikuti bahasa
-       user, `1080×1920` (atau 2K `1440×2560`), ~40–60s.
-4. Once confirmed, briefly summarize the beat plan and start **Phase 1**.
-
----
-
-## Phase 1: Beat-by-Beat Storyboard & Narration Script
-
-Draft a 5–7 beat storyboard (~95–155 words, 38–65 seconds) where **every beat
-uses a contrasting cinematic shot** (*Macro Detail ↔ Product Reveal ↔ Octane-3D
-Cutaway ↔ Extreme Zoom ↔ Night Moody B-Roll ↔ Golden-Hour Commercial Finale*):
-
-| Beat | Timing | Visual Shot / Composition | Purpose |
-| :--- | :--- | :--- | :--- |
-| **1. Hook** | 0–5s | Real-world paradox macro shot + red/amber reticle HUD → optical flash pivot | Instant curiosity + visual tension |
-| **2. Contrast / Proof** | 5–10s | Surprising physical reveal shot + emerald reticle HUD | Visual payoff readable on mute |
-| **3. Science Cutaway** | 10–19s | Octane-3D cross-section macro + animated scan sweep & telemetry HUD | Explain invisible physics/tech |
-| **4. Deep-Dive A vs B** | 19–29s | Contrasting macro zoom vs live conductor/action plate | Crystal-clear cause & effect |
-| **5. Real-World Twist** | 29–37s | Moody night/real-life consequence shot + live coordinate pings | Relatable everyday aha-moment |
-| **6. Takeaway + Comment CTA** | 37–48s | Warm golden-hour studio desk + actionable tip card → Comment CTA card | Memorable payoff + viewer comments |
-| **7. Brand Outro / CTA End-Card** | Last 4s | Custom user logo + contact cards ([references/brand-outro.md](./references/brand-outro.md)) OR clean Comment CTA End-Card | Channel identity & viewer engagement |
-
----
-
-## Phase 2: Voiceover, Acoustic Sync & Studio Audio Mastering (`-15 LUFS`)
-
-Read [references/google-ai-studio-audio.md](./references/google-ai-studio-audio.md)
-for full API details, voice options, and Free Tier quota optimization.
-
-### Step 2.1 — Generate Exact-Text Voiceover (`scripts/generate_vo.py`)
-**1-Call Native Multi-Speaker (Best for 2-character stories & Free Tier):**
-```bash
-python3 <SKILL_DIR>/scripts/generate_vo.py \
-  --beats-json beats.json \
-  --single-call \
-  --output public/vo.wav \
-  --mouth-out public/mouth-energy.json \
-  --script-out script.txt
-```
-*(Or use beat-by-beat `--timeline-out public/beats-timing.json` or single-pass `--text-file script.txt`.)*
-
-### Step 2.2 — Acoustic Word Timestamps & Mandatory Sync Gate (`scripts/align_captions.py`)
-```bash
-python3 <SKILL_DIR>/scripts/align_captions.py \
-  --audio public/vo.wav \
-  --script-file script.txt \
-  --output public/captions.json
-```
-Verify exit code `0` (`>= 82%` match), `First word < 1000ms`, `Last word <= WAV
-duration`, and check printed `Verbatim transcript:`.
-
-### Step 2.3 — BGM, Procedural SFX & Broadcast Mastering (`scripts/master_audio.py`)
-Generate BGM (`generate_bgm.py`), write frame-accurate SFX cues (`audio-cues.json`
-with `whoosh`, `kick`, `flash`, `gavel`, `bell`, `clink`, `cyber_beep`,
-`kaching`, `pop`, `alert`, `success`, `riser`), and master VO + auto-ducked BGM
-+ stereo SFX to **-15.0 LUFS (`<= -1.2 dBTP`)**:
-```bash
-python3 <SKILL_DIR>/scripts/generate_bgm.py --output public/bgm.wav
-python3 <SKILL_DIR>/scripts/master_audio.py \
-  --voice public/vo.wav \
-  --bgm public/bgm.wav \
-  --cues audio-cues.json \
-  --outro-pad 4.33 \
-  --output public/master-mix.wav
+```sh
+node <skill>/kit/tools/new.mjs <workspace> <film-name>    # defaults to --template cutaway (portrait 1080x1920); pass --landscape for 16:9
+cd <workspace> && npm install                             # installs three, gsap, Sora/Inter/JetBrains Mono/Patrick Hand
+bash kit/audio/fetch.sh                                   # downloads Mixkit SFX & music library (not committed due to license)
+node kit/tools/doctor.mjs                                 # verifies Node 20+, FFmpeg, Python numpy, Playwright WebGL2
 ```
 
----
+### 1. Brief & Research (`storyboard.json`)
+- Define the viewer, the single **promise** (one sentence they remember after watching), language (`id` or `en`), and format (`1080x1920` default).
+- Populate `facts` with verified sources & arithmetic, and `models` with real-object blueprints/dimensions (`references/detail.md`).
 
-## Phase 3: Visual Assembly (Photorealistic Cinema, 2D-in-3D, or Fast 2.5D)
+### 2. Spoken Script & Drawn Storyboard (The Gate)
+- Follow `references/narration.md` and `references/storyboard.md`.
+- Write each speaking shot's `"voice"` line as continuous natural talk (no written stiff Indonesian like `"tidak"`, `"hanya"`, `"hal ini"`, or raw digits in speech text).
+- Draw 2–3 key frames per shot in exact pixel coordinates inside `storyboard.json`, then validate and render the board:
 
-- **For Mode 1 — Photorealistic Cinema + Studio HUD (Recommended):** Follow
-  [references/cinema-photoreal-mode.md](./references/cinema-photoreal-mode.md).
-  Copy [templates/cinema/CinemaPrimitives.tsx](./templates/cinema/CinemaPrimitives.tsx)
-  (`CinemaShot`, `GlassCard`, `CinemaLightFlash`, `TouchReticleHUD`), generate
-  5–6 clean 9:16 DSLR/Octane-3D plates in parallel via `image-generator` (and/or
-  fetch real HD vertical B-roll via `scripts/fetch_broll.py`), inspect each
-  plate to read exact contact coordinates `(x, y)`, and lock `TouchReticleHUD`
-  directly onto the physical subject!
-- **For Mode 2 — Cinema 2D-in-3D Procedural Three.js:** Follow
-  [references/engine-2d-in-3d.md](./references/engine-2d-in-3d.md) and copy
-  starter modules from [templates/engine3d/](./templates/engine3d/).
-- **For Mode 3 — Fast 2.5D Story / Infographic Mode:** Follow
-  [references/character-story-mode.md](./references/character-story-mode.md) and
-  [references/visual-components.md](./references/visual-components.md).
-- **Mandatory Safe Zones (`1080 × 1920`):** Top `>= 165px`, Bottom `>= 365px`,
-  Right `>= 150px`, Left `>= 56px`.
-- **Watermark Contrast Guardrail:** Always place `backgroundColor: "#FFFFFF"`
-  behind circular transparent cut-out logos in dark watermark pills.
-
----
-
-## Phase 4: Visual Stills QA, Render & Automated `short_qa.py` Audit
-
-### Step 4.1 — Look-Dev Hero Stills (Mandatory Before Full Render)
-Render 1 still per beat (6–9 stills) via `render_batch.mjs` or `npx remotion still`:
-```bash
-node <SKILL_DIR>/scripts/render_batch.mjs \
-  --mode stills --comp MainShort --frames 95,222,455,620,790,960,1315,1500 --out-dir out/qa-stills
-```
-Inspect **EVERY** still via `read_file` against the **6-Point Rubric**:
-1. **1-Second Clarity (on Mute)** — Concept clear immediately without sound.
-2. **Photorealism & Optical Polish** — Real materials, crisp macro DOF, sharp
-   watermark logo, zero AI text artifacts or plastic blocks.
-3. **Reticle & HUD Spatial Lock** — Every `TouchReticleHUD` dot and leader line
-   lands cleanly on the real subject without protruding past its pill.
-4. **Typography & Glass Legibility** — High-contrast `GlassCard`s over scrim,
-   zero awkward line wraps.
-5. **Subtitle Polish** — Crisp `comic-stroke` or single-word `kinetic-chip`
-   inside safe zones, matching beat audio.
-6. **Zero Overlap** — No collisions between titles, reticles, watermark, speaker
-   badge, and captions.
-
-### Step 4.2 — Final Render & Optional Caption Deliverables
-```bash
-# Standard 1080x1920 MP4 (add --scale 1.3333 for 2K 1440x2560)
-npx remotion render MainShort out/final-short.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=92 --concurrency=100%
+```sh
+node kit/tools/storyboard.mjs films/NAME --png
 ```
 
-### Step 4.3 — Automated Frame-by-Frame QA (`short_qa.py`) & `ffprobe`
-```bash
-python3 <SKILL_DIR>/scripts/short_qa.py out/final-short.mp4 out/qa-report shots.json
+Show the rendered storyboard pages (`films/NAME/storyboard/*.png`) to the user and get their approval before building.
+
+### 3. One-Take Narration (Gemini TTS OR ElevenLabs)
+Perform the entire script as ONE continuous take and cut the storyboard to the spoken word timestamps:
+- **Option A — Google AI Studio (`GEMINI_API_KEY`, recommended if configured):**
+  ```sh
+  python3 kit/audio/gemini_voice.py films/NAME --voice Charon --tempo 1.12
+  ```
+- **Option B — ElevenLabs (`ELEVENLABS_API_KEY`):**
+  ```sh
+  node kit/audio/voice.mjs films/NAME --generate
+  ```
+- **Option C — External voice recording + word timestamps JSON:**
+  ```sh
+  node kit/audio/voice.mjs films/NAME --take take.mp3 --words words.json
+  ```
+
+### 4. Build 3D Models & Shots (Inspect Stills as You Go)
+- Build each real 3D object with `kit/engine/stage3d.js` + `kit/engine/parts3d.js` (`references/detail.md`), check turnaround stills until it passes the crop test, then animate each shot `<section class="scene">` in `films/NAME/film.js` between `s.sNN.start` and `s.sNN.end`.
+- Inspect finished stills of every shot before full rendering:
+
+```sh
+node kit/tools/render.mjs films/NAME --stills 1.5,5.0,10.2
+node kit/tools/lookmatch.mjs films/NAME
 ```
-Confirm zero unexpected black/white frames, zero frozen spans `>= 12f`, valid
-`1080×1920` (or `1440×2560`) `30fps` H.264 + stereo AAC streams, and broadcast
-loudness around `-14` to `-16 LUFS`!
+
+### 5. Render, Mix, Measure & Review
+- Render in 4-second cacheable segments (only touched segments re-render after edits), mix audio to `-14 LUFS`, run `check.mjs`, and create a shareable H.264 copy — all in one command:
+
+```sh
+node kit/tools/make.mjs films/NAME                  # full 1080p60 pipeline (add --draft for fast 30fps preview)
+node kit/tools/render.mjs films/NAME --only 12-16   # re-render only edited 4s segment(s)
+```
+
+- Inspect every contact sheet in `films/NAME/out/sheets/`, complete independent review (`references/review.md`), fix any real gaps, and deliver:
+  - Master MP4 (`films/NAME/out/NAME.mp4`)
+  - Share MP4 (`films/NAME/out/NAME-share.mp4`)
+  - Music-only MP4 (`films/NAME/out/NAME-music-only.mp4`)
+  - Storyboard PNG pages (`films/NAME/storyboard/*.png`) + concise honest delivery note.

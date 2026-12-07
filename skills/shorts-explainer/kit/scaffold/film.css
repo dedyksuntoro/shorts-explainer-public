@@ -1,0 +1,11 @@
+/* This film's own pieces, on top of the kit's look. The accent is the storyboard's look.accent (the engine sets
+   --accent from it, over the template's): change it there. --accent-2 is the second colour, for the opposite. */
+:root {
+  --accent-2: #4da3ff;
+}
+#title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 35%;
+}

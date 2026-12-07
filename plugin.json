@@ -1,12 +1,12 @@
 {
   "name": "shorts-explainer",
-  "displayName": "Shorts Explainer Studio",
-  "version": "2.2.1",
-  "description": "Create broadcast-grade vertical 9:16 educational YouTube Shorts, Reels, and TikToks across 4 visual engines: Blender 4.2 3D X-Ray Product Anatomy + Editorial Data Cards, Photorealistic Hybrid Cinema (Pixabay/Pexels HD B-roll + DSLR/Octane plates), Procedural 2D-in-3D Three.js Cartoon, or Expressive 2D Dialogue Story + 3D Backdrops. Includes Gemini TTS, acoustic word-level captions, -15 LUFS DSP mastering, automated frame QA, and customizable brand outros.",
+  "displayName": "Shorts Explainer — Studio Cutaway",
+  "version": "3.0.0",
+  "description": "Photorealistic 3D Studio Cutaway educational film & vertical 9:16 Shorts engine adopted cleanly from zeative/motion-educator (MIT). Storyboard-first workflow, Three.js PBR replicas with clean cutaway slices and exploded views, GSAP single-clock timeline, Playwright CDP frame-by-frame rendering, FFmpeg bloom & grain, one-take narration (Google Gemini TTS or ElevenLabs), and measured -14 LUFS audio mastering.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Mulai shorts anatomi produk 3D X-Ray Blender + kartu grafik data",
-    "Buat video Shorts kartun dialog 2 pembicara lucu dengan 3D backdrop",
-    "Start a vertical 9:16 Blender 3D X-Ray or Photorealistic explainer Short with -15 LUFS audio"
+    "Mulai shorts Studio Cutaway 3D tentang cara kerja mesin atau teknologi harian",
+    "Buat video edukasi 9:16 Studio Cutaway: bagaimana cara kerja headphone noise-cancelling?",
+    "Make a 60s portrait Studio Cutaway 3D explainer on how fast charging works"
   ]
 }
